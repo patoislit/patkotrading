@@ -1,0 +1,13 @@
+# Render Blueprint - PATKOTRADING backend
+# Po pushnutí na GitHub môžeš v Render: New -> Blueprint a vybrať tento repozitár.
+services:
+  - type: web
+    name: patkotrading-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false
+        # Po nasadení frontendu sem doplň jeho URL, napr. https://patkotrading.vercel.app
